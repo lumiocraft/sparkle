@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Build and self-test the overlay
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          go build -o lumio-sparkle.exe ./cmd/lumio-sparkle
+          ./lumio-sparkle.exe --version
+          $p = Start-Process -FilePath ./lumio-sparkle.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }
