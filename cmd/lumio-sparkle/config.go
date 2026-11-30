@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/botyoiu852/lumio-sparkle/engine"
+	"github.com/lumiocraft/lumio-sparkle/engine"
 )
 
 // config is saved between runs. Unknown or broken files fall back to defaults.

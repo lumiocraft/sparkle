@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/botyoiu852/lumio-sparkle/engine"
+	"github.com/lumiocraft/lumio-sparkle/engine"
 )
 
 // version is set at build time with -ldflags "-X main.version=1.0.0".

@@ -1,6 +1,12 @@
 <h1 align="center">✨ Lumio Sparkle</h1>
 
 <p align="center">
+  <a href="https://github.com/lumiocraft/lumio-sparkle/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-sparkle/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-sparkle" alt="License"></a>
+  <a href="https://github.com/lumiocraft/lumio-sparkle/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-sparkle" alt="Release"></a>
+</p>
+
+<p align="center">
   A tiny, cute mouse trail for your desktop. Pick a mood, move your mouse, and leave a little magic behind.<br>
   Under 3 MB, nearly zero CPU when you are not moving, and it never touches your clicks.
 </p>
@@ -63,7 +69,7 @@ lumio-sparkle --render-demo DIR    write demo frames as PNG (any OS)
 You need [Go](https://go.dev/dl/) 1.21 or newer.
 
 ```
-git clone https://github.com/botyoiu852/lumio-sparkle
+git clone https://github.com/lumiocraft/lumio-sparkle
 cd lumio-sparkle
 go test ./...
 go build -ldflags "-s -w -H=windowsgui" -o lumio-sparkle.exe ./cmd/lumio-sparkle

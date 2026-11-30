@@ -13,7 +13,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/botyoiu852/lumio-sparkle/engine"
+	"github.com/lumiocraft/lumio-sparkle/engine"
 )
 
 var (

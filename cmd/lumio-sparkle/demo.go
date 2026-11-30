@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/botyoiu852/lumio-sparkle/engine"
+	"github.com/lumiocraft/lumio-sparkle/engine"
 )
 
 const (
