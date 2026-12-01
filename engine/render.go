@@ -79,32 +79,28 @@ func (e *Engine) shapeFor(theme Theme) shapeFn {
 	case Bubbles:
 		return bubbleShape
 	default:
-		return glowShape
+		return dotShape
 	}
 }
 
 // All shape functions take coordinates in units of the particle radius and
 // return coverage (0..1) and how much to mix toward white (0..1).
-func glowShape(u, v float64) (float64, float64) {
+func dotShape(u, v float64) (float64, float64) {
+	// a flat dot with an anti-aliased edge: no halo, no highlight
 	d := math.Sqrt(u*u + v*v)
-	if d >= 2.4 {
+	if d >= 1.4 {
 		return 0, 0
 	}
-	halo := math.Exp(-d * d * 1.6)
-	core := smooth(0.7, 0.0, d)
-	return clamp01(halo*0.75 + core*0.5), core * 0.85
+	return smooth(1.0, 0.8, d), 0
 }
 
 func starShape(u, v float64) (float64, float64) {
 	au, av := math.Abs(u), math.Abs(v)
-	d := math.Sqrt(u*u + v*v)
-	if d >= 2.4 {
+	f := math.Sqrt(au) + math.Sqrt(av)
+	if f >= 1.3 {
 		return 0, 0
 	}
-	f := math.Sqrt(au) + math.Sqrt(av)
-	body := smooth(1.15, 0.85, f)
-	halo := math.Exp(-d*d*2.2) * 0.35
-	return clamp01(body + halo), body * smooth(0.9, 0.2, d) * 0.7
+	return smooth(1.15, 0.85, f), 0
 }
 
 // heartShape uses a signed distance function for a heart (tip at the bottom).
@@ -127,19 +123,16 @@ func heartShape(u, v float64) (float64, float64) {
 		}
 	}
 	body := smooth(0.045, -0.045, d)
-	shine := smooth(0.45, 0.0, math.Hypot(u+0.4, v+0.4))
-	return body, shine * 0.7 * body
+	return body, 0
 }
 
 func bubbleShape(u, v float64) (float64, float64) {
+	// a plain ring, no fill and no shine
 	d := math.Sqrt(u*u + v*v)
 	if d >= 1.5 {
 		return 0, 0
 	}
-	ring := smooth(0.18, 0.0, math.Abs(d-0.88)) * 0.85
-	fill := smooth(0.9, 0.0, d) * 0.1
-	shine := smooth(0.22, 0.0, math.Hypot(u+0.42, v+0.42)) * 0.9
-	return clamp01(ring + fill + shine), clamp01(shine + ring*0.35)
+	return clamp01(smooth(0.18, 0.0, math.Abs(d-0.88)) * 0.85), 0
 }
 
 func (e *Engine) drawParticle(f *Frame, ox, oy int, p *particle) {

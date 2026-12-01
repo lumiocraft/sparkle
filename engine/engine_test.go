@@ -140,7 +140,7 @@ func TestBoundsContainEveryVisiblePixel(t *testing.T) {
 }
 
 func TestBoundsEmptyAndClamped(t *testing.T) {
-	e := New(1, Rainbow)
+	e := New(1, Ribbon)
 	if _, _, _, _, ok := e.Bounds(0, 0, 100, 100); ok {
 		t.Fatal("bounds for empty engine")
 	}
@@ -238,5 +238,66 @@ func BenchmarkStepRender(b *testing.B) {
 		}
 		e.Step(0.016, x, 300+math.Sin(x/40)*100)
 		e.Render(f, 0, 0)
+	}
+}
+
+func particleHue(r, g, b float64) (hue, sat float64) {
+	mx, mn := math.Max(r, math.Max(g, b)), math.Min(r, math.Min(g, b))
+	d := mx - mn
+	if d == 0 {
+		return 0, 0
+	}
+	var h float64
+	switch mx {
+	case r:
+		h = math.Mod((g-b)/d, 6)
+	case g:
+		h = (b-r)/d + 2
+	default:
+		h = (r-g)/d + 4
+	}
+	h *= 60
+	if h < 0 {
+		h += 360
+	}
+	return h, d / mx
+}
+
+func TestNoColdHuesInAnyTheme(t *testing.T) {
+	for _, th := range Themes() {
+		e := New(7, th)
+		// run long enough for the Ribbon to cover its whole colour range
+		for i := 0; i < 600; i++ {
+			e.Step(0.016, 100+float64(i)*3, 100+float64(i%7))
+			for j := 0; j < e.n; j++ {
+				p := &e.ps[j]
+				h, s := particleHue(p.r, p.g, p.b)
+				if s > 0.1 && h >= 160 && h <= 305 {
+					t.Fatalf("theme %v spawned a particle with hue %.0f, inside the banned cold range", th, h)
+				}
+			}
+		}
+	}
+}
+
+func TestOldRainbowNameStillLoads(t *testing.T) {
+	if th, ok := ParseTheme("rainbow"); !ok || th != Ribbon {
+		t.Fatal("a saved theme named Rainbow should load as Ribbon")
+	}
+}
+
+func TestShapesHaveNoHaloOrShine(t *testing.T) {
+	for _, th := range Themes() {
+		shape := New(1, th).shapeFor(th)
+		for u := -2.5; u <= 2.5; u += 0.05 {
+			for v := -2.5; v <= 2.5; v += 0.05 {
+				if _, white := shape(u, v); white != 0 {
+					t.Fatalf("theme %v mixes toward white at %.2f,%.2f: that is a highlight", th, u, v)
+				}
+			}
+		}
+		if cov, _ := shape(2.4, 0); cov != 0 {
+			t.Fatalf("theme %v draws outside its shape (a halo)", th)
+		}
 	}
 }

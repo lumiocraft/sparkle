@@ -28,11 +28,11 @@ const (
 	Stardust
 	Hearts
 	Bubbles
-	Rainbow
+	Ribbon
 	numThemes
 )
 
-var themeNames = [...]string{"Fireflies", "Stardust", "Hearts", "Bubbles", "Rainbow"}
+var themeNames = [...]string{"Fireflies", "Stardust", "Hearts", "Bubbles", "Ribbon"}
 
 // Themes returns every theme in menu order.
 func Themes() []Theme {
@@ -53,6 +53,9 @@ func (t Theme) String() string {
 
 // ParseTheme finds a theme by name, ignoring case. ok is false when the name is unknown.
 func ParseTheme(name string) (Theme, bool) {
+	if equalFold(name, "Rainbow") { // the old name of Ribbon, kept so saved settings still load
+		return Ribbon, true
+	}
 	for t := Theme(0); t < numThemes; t++ {
 		if equalFold(themeNames[t], name) {
 			return t, true
@@ -213,7 +216,7 @@ func (e *Engine) Step(dt, cx, cy float64) {
 func (e *Engine) spacing() float64 {
 	s := 9.0
 	switch e.theme {
-	case Rainbow:
+	case Ribbon:
 		s = 4
 	case Bubbles:
 		s = 22
@@ -278,7 +281,8 @@ func hsv(h, s, v float64) (float64, float64, float64) {
 	return r + m, g + m, b + m
 }
 
-var pastel = [...]float64{285, 330, 160, 200, 50, 12}
+// warm hues in degrees: coral, peach, butter, rose, sand, lime
+var pastel = [...]float64{12, 28, 50, 340, 38, 85}
 
 func (e *Engine) spawn(x, y, ux, uy float64) {
 	if e.n >= MaxParticles {
@@ -318,18 +322,19 @@ func (e *Engine) spawn(x, y, ux, uy float64) {
 		p.size = e.rangef(6, 13) * s
 		p.vx, p.vy = e.rangef(-10, 10)*s, e.rangef(-42, -20)*s
 		p.wobble = 10 * s
-		p.r, p.g, p.b = hsv(e.rangef(175, 215), 0.35, 1)
-	default: // Rainbow
+		p.r, p.g, p.b = hsv(e.rangef(25, 50), 0.35, 1)
+	default: // Ribbon
 		p.life = e.rangef(0.55, 0.85)
 		p.size = 6.5 * s
 		p.shrinks = true
-		p.r, p.g, p.b = hsv(e.clock*220, 0.7, 1)
+		// a ribbon that slides between red, orange, yellow and green
+		p.r, p.g, p.b = hsv(60+60*math.Sin(e.clock*2.4), 0.75, 1)
 	}
 	e.ps[e.n] = p
 	e.n++
 }
 
-// radius is the drawn radius of p right now, including glow padding.
+// radius is the drawn radius of p right now, including a little padding around the shape.
 func (p *particle) radius() float64 {
 	r := p.size
 	if p.shrinks {

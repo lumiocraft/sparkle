@@ -10,8 +10,8 @@ import (
 	"github.com/lumiocraft/lumio-sparkle/engine"
 )
 
-// version is set at build time with -ldflags "-X main.version=1.0.0".
-var version = "1.0.0"
+// version is set at build time with -ldflags "-X main.version=1.0.1".
+var version = "1.0.1"
 
 func main() {
 	var (

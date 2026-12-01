@@ -19,7 +19,7 @@ const (
 	demoFrames   = 75 // 2.5 seconds per theme
 )
 
-// renderDemo draws every theme over a dark gradient and writes PNG frames
+// renderDemo draws every theme over a flat charcoal backdrop and writes PNG frames
 // named <theme>_000.png. It uses the same engine as the overlay, so what you
 // see in the README is what runs on your desktop.
 func renderDemo(dir string) error {
@@ -60,11 +60,8 @@ func demoPath(t float64) (float64, float64) {
 
 func composite(fr *engine.Frame) *image.RGBA {
 	img := image.NewRGBA(image.Rect(0, 0, fr.W, fr.H))
+	const br, bg, bb = 0x22, 0x22, 0x22 // flat charcoal, no gradient
 	for y := 0; y < fr.H; y++ {
-		t := float64(y) / float64(fr.H)
-		br := uint8(22 + 14*t)
-		bg := uint8(18 + 10*t)
-		bb := uint8(42 + 26*t)
 		for x := 0; x < fr.W; x++ {
 			o := (y*fr.Stride + x) * 4
 			a := uint16(fr.Pix[o+3])

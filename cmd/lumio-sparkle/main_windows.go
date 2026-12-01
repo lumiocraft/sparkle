@@ -592,7 +592,7 @@ func setStartup(on bool) {
 	_ = hiddenCmd("reg", "delete", runKey, "/v", runValue, "/f").Run()
 }
 
-// ---- tray icon artwork: a glowing star on a violet to pink disc ----
+// ---- tray icon artwork: a cream star on a flat terracotta disc ----
 
 func makeIcon() uintptr {
 	const n = 32
@@ -630,12 +630,12 @@ func iconPixels(n int) []byte {
 		for x := 0; x < n; x++ {
 			dx, dy := (float64(x)+0.5-c)/c, (float64(y)+0.5-c)/c
 			d := math.Hypot(dx, dy)
-			disc := math.Min(1, math.Max(0, (0.97-d)*c)) // anti aliased edge
-			t := (dx + dy + 2) / 4
-			r, g, b := 0.55+0.37*t, 0.36-0.10*t, 0.96-0.36*t // violet to pink
+			disc := math.Min(1, math.Max(0, (0.97-d)*c))  // anti aliased edge
+			r, g, b := 0xD9/255.0, 0x62/255.0, 0x2B/255.0 // terracotta #D9622B
 			f := math.Sqrt(math.Abs(dx/0.78)) + math.Sqrt(math.Abs(dy/0.78))
 			star := math.Min(1, math.Max(0, (1.0-f)*3))
-			r, g, b = r+(1-r)*star, g+(1-g)*star, b+(1-b)*star
+			cr, cg, cb := 0xF4/255.0, 0xED/255.0, 0xE1/255.0 // cream #F4EDE1
+			r, g, b = r+(cr-r)*star, g+(cg-g)*star, b+(cb-b)*star
 			o := (y*n + x) * 4
 			out[o+0] = byte(b*disc*255 + 0.5)
 			out[o+1] = byte(g*disc*255 + 0.5)

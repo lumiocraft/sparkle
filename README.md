@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Lumio Sparkle demo: fireflies, stardust, hearts, bubbles and a rainbow ribbon following the cursor" width="560">
+  <img src="docs/demo.gif" alt="Lumio Sparkle demo: fireflies, stardust, hearts, bubbles and a ribbon following the cursor" width="560">
 </p>
 
 <p align="center"><sub>The demo is rendered by the same engine that runs on your desktop (see <a href="#try-it-without-installing-anything">below</a>).</sub></p>
@@ -21,11 +21,11 @@
 
 | | |
 |---|---|
-| **Fireflies** | warm glowing dots that drift and twinkle (default) |
-| **Stardust** | little pastel stars that spin and fall |
+| **Fireflies** | flat warm dots that drift and fade (default) |
+| **Stardust** | little warm pastel stars that spin and fall |
 | **Hearts** | soft pink hearts that float up |
-| **Bubbles** | shiny bubbles that wobble upward |
-| **Rainbow** | a smooth colour cycling ribbon |
+| **Bubbles** | plain ring bubbles that wobble upward |
+| **Ribbon** | a ribbon that slides between red, orange, yellow and green (was called Rainbow; the old name still works) |
 
 ![All themes](docs/themes.png)
 
@@ -33,7 +33,7 @@
 
 1. Download the zip for your PC from the [latest release](../../releases/latest) (`amd64` for most PCs, `arm64` for Windows on ARM).
 2. Unzip it and double click `lumio-sparkle.exe`.
-3. A violet star appears in the system tray (near the clock). Move your mouse. That is it.
+3. A cream star on a terracotta disc appears in the system tray (near the clock). Move your mouse. That is it.
 
 No installer, no admin rights, no account, no network access. Delete the folder to remove it.
 
@@ -43,8 +43,8 @@ If Windows SmartScreen says "unknown publisher", click **More info**, then **Run
 
 | Action | What it does |
 |---|---|
-| Right click the tray star | Menu: change theme, pause, start with Windows, quit |
-| Left click the tray star | Pause or resume |
+| Right click the tray icon | Menu: change theme, pause, start with Windows, quit |
+| Left click the tray icon | Pause or resume |
 
 Your theme and pause state are remembered in `%AppData%\Lumio\sparkle.json`.
 
