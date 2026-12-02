@@ -1,4 +1,4 @@
-// Lumio Sparkle: a tiny, cute mouse trail for your desktop.
+// Sparkle: a tiny, cute mouse trail for your desktop.
 package main
 
 import (
@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/lumiocraft/lumio-sparkle/engine"
+	"github.com/lumiocraft/sparkle/engine"
 )
 
 // version is set at build time with -ldflags "-X main.version=1.0.1".
@@ -22,14 +22,14 @@ func main() {
 		demoDir    = flag.String("render-demo", "", "write demo PNG frames of every theme to this folder and exit (works on any OS)")
 	)
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "Lumio Sparkle %s\n\nUsage: lumio-sparkle [options]\n\n", version)
+		fmt.Fprintf(os.Stderr, "Sparkle %s\n\nUsage: sparkle [options]\n\n", version)
 		flag.PrintDefaults()
 	}
 	flag.Parse()
 
 	switch {
 	case *showVer:
-		fmt.Println("Lumio Sparkle", version)
+		fmt.Println("Sparkle", version)
 		return
 	case *listThemes:
 		fmt.Println(themeList())

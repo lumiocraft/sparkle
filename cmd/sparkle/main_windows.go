@@ -13,7 +13,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/lumiocraft/lumio-sparkle/engine"
+	"github.com/lumiocraft/sparkle/engine"
 )
 
 var (
@@ -241,7 +241,7 @@ func runApp(cfg config, selfTest bool) error {
 	name, _ := syscall.UTF16PtrFromString(`Local\LumioSparkleSingleInstance`)
 	_, _, errno := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if errno == syscall.Errno(183) && !selfTest { // ERROR_ALREADY_EXISTS
-		return errors.New("Lumio Sparkle is already running (look for the star in the tray)")
+		return errors.New("Sparkle is already running (look for the star in the tray)")
 	}
 
 	pSetProcessDPIAware.Call()
@@ -277,7 +277,7 @@ func runApp(cfg config, selfTest bool) error {
 	if r, _, e := pRegisterClassExW.Call(uintptr(unsafe.Pointer(&wc))); r == 0 {
 		return fmt.Errorf("RegisterClassEx: %v", e)
 	}
-	title, _ := syscall.UTF16PtrFromString("Lumio Sparkle")
+	title, _ := syscall.UTF16PtrFromString("Sparkle")
 	hwnd, _, e := pCreateWindowExW.Call(
 		wsExLayered|wsExTransparent|wsExTopmost|wsExToolWindow|wsExNoActivate,
 		uintptr(unsafe.Pointer(className)), uintptr(unsafe.Pointer(title)),
@@ -490,7 +490,7 @@ func (a *app) addTray() {
 	nid.Flags = nifMessage | nifIcon | nifTip
 	nid.CallbackMessage = wmTray
 	nid.Icon = a.icon
-	copy(nid.Tip[:127], syscall.StringToUTF16("Lumio Sparkle"))
+	copy(nid.Tip[:127], syscall.StringToUTF16("Sparkle"))
 	r, _, _ := pShellNotifyIconW.Call(nimAdd, uintptr(unsafe.Pointer(&nid)))
 	a.trayAdded = r != 0
 }
@@ -515,7 +515,7 @@ func (a *app) showMenu() {
 		return
 	}
 	defer pDestroyMenu.Call(menu)
-	appendMenu(menu, mfString|mfGrayed, 0, "Lumio Sparkle "+version)
+	appendMenu(menu, mfString|mfGrayed, 0, "Sparkle "+version)
 	appendMenu(menu, mfSeparator, 0, "")
 	cur, _ := engine.ParseTheme(a.cfg.Theme)
 	for i, t := range engine.Themes() {

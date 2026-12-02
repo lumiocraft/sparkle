@@ -1,9 +1,9 @@
-<h1 align="center">✨ Lumio Sparkle</h1>
+<h1 align="center">✨ Sparkle</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-sparkle/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-sparkle/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-sparkle?color=555555" alt="License"></a>
-  <a href="https://github.com/lumiocraft/lumio-sparkle/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-sparkle?color=555555" alt="Release"></a>
+  <a href="https://github.com/lumiocraft/sparkle/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/sparkle/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/sparkle?color=555555" alt="License"></a>
+  <a href="https://github.com/lumiocraft/sparkle/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/sparkle?color=555555" alt="Release"></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Lumio Sparkle demo: fireflies, stardust, hearts, bubbles and a ribbon following the cursor" width="560">
+  <img src="docs/demo.gif" alt="Sparkle demo: fireflies, stardust, hearts, bubbles and a ribbon following the cursor" width="560">
 </p>
 
 <p align="center"><sub>The demo is rendered by the same engine that runs on your desktop (see <a href="#try-it-without-installing-anything">below</a>).</sub></p>
@@ -32,7 +32,7 @@
 ## Install
 
 1. Download the zip for your PC from the [latest release](../../releases/latest) (`amd64` for most PCs, `arm64` for Windows on ARM).
-2. Unzip it and double click `lumio-sparkle.exe`.
+2. Unzip it and double click `sparkle.exe`.
 3. A cream star on a terracotta disc appears in the system tray (near the clock). Move your mouse. That is it.
 
 No installer, no admin rights, no account, no network access. Delete the folder to remove it.
@@ -51,11 +51,11 @@ Your theme and pause state are remembered in `%AppData%\Lumio\sparkle.json`.
 Command line options (optional):
 
 ```
-lumio-sparkle --theme hearts       start with a theme
-lumio-sparkle --list-themes        list theme names
-lumio-sparkle --version
-lumio-sparkle --selftest           run the built in check of the overlay and exit
-lumio-sparkle --render-demo DIR    write demo frames as PNG (any OS)
+sparkle --theme hearts       start with a theme
+sparkle --list-themes        list theme names
+sparkle --version
+sparkle --selftest           run the built in check of the overlay and exit
+sparkle --render-demo DIR    write demo frames as PNG (any OS)
 ```
 
 ## Why it is light
@@ -69,10 +69,10 @@ lumio-sparkle --render-demo DIR    write demo frames as PNG (any OS)
 You need [Go](https://go.dev/dl/) 1.21 or newer.
 
 ```
-git clone https://github.com/lumiocraft/lumio-sparkle
-cd lumio-sparkle
+git clone https://github.com/lumiocraft/sparkle
+cd sparkle
 go test ./...
-go build -ldflags "-s -w -H=windowsgui" -o lumio-sparkle.exe ./cmd/lumio-sparkle
+go build -ldflags "-s -w -H=windowsgui" -o sparkle.exe ./cmd/sparkle
 ```
 
 You can cross compile from any OS with `GOOS=windows GOARCH=amd64 go build ...`.
@@ -82,7 +82,7 @@ You can cross compile from any OS with `GOOS=windows GOARCH=amd64 go build ...`.
 The particle engine has no operating system code, so it runs everywhere:
 
 ```
-go run ./cmd/lumio-sparkle --render-demo ./demo
+go run ./cmd/sparkle --render-demo ./demo
 ```
 
 That writes PNG frames of every theme into `./demo`. The GIF above was made from them.
@@ -102,7 +102,7 @@ That writes PNG frames of every theme into `./demo`. The GIF above was made from
 
 ```
 engine/            particle engine and software renderer (portable, tested)
-cmd/lumio-sparkle/ Windows tray app, settings, demo renderer
+cmd/sparkle/ Windows tray app, settings, demo renderer
 docs/              README images
 ```
 

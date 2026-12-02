@@ -23,7 +23,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-sparkle.exe ./cmd/lumio-sparkle
-          ./lumio-sparkle.exe --version
-          $p = Start-Process -FilePath ./lumio-sparkle.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
+          go build -o sparkle.exe ./cmd/sparkle
+          ./sparkle.exe --version
+          $p = Start-Process -FilePath ./sparkle.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }

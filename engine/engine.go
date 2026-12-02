@@ -1,8 +1,8 @@
-// Package engine is the tiny particle engine behind Lumio Sparkle.
+// Package engine is the tiny particle engine behind Sparkle.
 //
 // It has no dependencies, no global state and no operating system code, so it
 // runs (and is tested) on every platform. The Windows overlay in
-// cmd/lumio-sparkle only moves the cursor in and copies pixels out.
+// cmd/sparkle only moves the cursor in and copies pixels out.
 package engine
 
 import "math"
