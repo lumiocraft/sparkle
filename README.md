@@ -109,3 +109,7 @@ docs/              README images
 ## License
 
 [MIT](LICENSE). Made with care under the Lumio name.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
