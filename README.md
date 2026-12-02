@@ -108,7 +108,7 @@ docs/              README images
 
 ## License
 
-[MIT](LICENSE). Made with care under the Lumio name.
+[MIT](LICENSE).
 
 ---
 
