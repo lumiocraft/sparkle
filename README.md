@@ -46,7 +46,7 @@ If Windows SmartScreen says "unknown publisher", click **More info**, then **Run
 | Right click the tray icon | Menu: change theme, pause, start with Windows, quit |
 | Left click the tray icon | Pause or resume |
 
-Your theme and pause state are remembered in `%AppData%\Lumio\sparkle.json`.
+Your theme and pause state are remembered in `%AppData%\Lumiocraft\sparkle.json`.
 
 Command line options (optional):
 

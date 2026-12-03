@@ -100,7 +100,8 @@ const (
 	activeTickMS = 16
 	idleTickMS   = 40
 	runKey       = `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue     = "LumioSparkle"
+	runValue     = "Sparkle"
+	oldRunValue  = "LumioSparkle" // what older builds wrote; migrated on sight
 )
 
 type point struct{ X, Y int32 }
@@ -225,7 +226,10 @@ func realCursor() (int, int, bool) {
 }
 
 func debugLog(text string) {
-	p := os.Getenv("LUMIO_DEBUG_LOG")
+	p := os.Getenv("LUMIOCRAFT_DEBUG_LOG")
+	if p == "" {
+		p = os.Getenv("LUMIO_DEBUG_LOG") // older builds
+	}
 	if p == "" {
 		return
 	}
@@ -238,7 +242,7 @@ func debugLog(text string) {
 func runApp(cfg config, selfTest bool) error {
 	runtime.LockOSThread()
 
-	name, _ := syscall.UTF16PtrFromString(`Local\LumioSparkleSingleInstance`)
+	name, _ := syscall.UTF16PtrFromString(`Local\SparkleSingleInstance`)
 	_, _, errno := pCreateMutexW.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if errno == syscall.Errno(183) && !selfTest { // ERROR_ALREADY_EXISTS
 		return errors.New("Sparkle is already running (look for the star in the tray)")
@@ -265,7 +269,7 @@ func runApp(cfg config, selfTest bool) error {
 	theApp = a
 
 	hInst, _, _ := pGetModuleHandleW.Call(0)
-	className, _ := syscall.UTF16PtrFromString("LumioSparkleOverlay")
+	className, _ := syscall.UTF16PtrFromString("SparkleOverlay")
 	cursor, _, _ := pLoadCursorW.Call(0, idcArrow)
 	wc := wndClassEx{
 		WndProc:   syscall.NewCallback(wndProc),
@@ -577,7 +581,15 @@ func hiddenCmd(name string, args ...string) *exec.Cmd {
 }
 
 func startupEnabled() bool {
-	return hiddenCmd("reg", "query", runKey, "/v", runValue).Run() == nil
+	if hiddenCmd("reg", "query", runKey, "/v", runValue).Run() == nil {
+		return true
+	}
+	// An older build registered the old value name; treat it as on and move it.
+	if hiddenCmd("reg", "query", runKey, "/v", oldRunValue).Run() == nil {
+		setStartup(true)
+		return true
+	}
+	return false
 }
 
 func setStartup(on bool) {
@@ -587,9 +599,11 @@ func setStartup(on bool) {
 			return
 		}
 		_ = hiddenCmd("reg", "add", runKey, "/v", runValue, "/t", "REG_SZ", "/d", `"`+exe+`"`, "/f").Run()
+		_ = hiddenCmd("reg", "delete", runKey, "/v", oldRunValue, "/f").Run()
 		return
 	}
 	_ = hiddenCmd("reg", "delete", runKey, "/v", runValue, "/f").Run()
+	_ = hiddenCmd("reg", "delete", runKey, "/v", oldRunValue, "/f").Run()
 }
 
 // ---- tray icon artwork: a cream star on a flat terracotta disc ----

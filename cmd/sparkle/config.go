@@ -21,7 +21,27 @@ func configPath() string {
 	if err != nil || dir == "" {
 		return ""
 	}
-	return filepath.Join(dir, "Lumio", "sparkle.json")
+	path := filepath.Join(dir, "Lumiocraft", "sparkle.json")
+	migrateConfig(dir, path)
+	return path
+}
+
+// migrateConfig carries a config written by an older build over from its old
+// %AppData%\Lumio folder, so the rename does not look like lost settings.
+func migrateConfig(base, path string) {
+	if _, err := os.Stat(path); err == nil {
+		return
+	}
+	data, err := os.ReadFile(filepath.Join(base, "Lumio", "sparkle.json"))
+	if err != nil {
+		return
+	}
+	if os.MkdirAll(filepath.Dir(path), 0o755) != nil {
+		return
+	}
+	if os.WriteFile(path, data, 0o644) == nil {
+		_ = os.Remove(filepath.Join(base, "Lumio", "sparkle.json"))
+	}
 }
 
 func loadConfig() config { return loadConfigFrom(configPath()) }
